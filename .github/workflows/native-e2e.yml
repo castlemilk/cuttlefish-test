@@ -1,0 +1,25 @@
+name: native-e2e
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  native-runner-smoke:
+    runs-on: [self-hosted, cuttlefish, github-actions, native-e2e]
+    timeout-minutes: 20
+    steps:
+      - name: Show runner context
+        run: |
+          echo "runner.name=${RUNNER_NAME}"
+          echo "runner.os=${RUNNER_OS}"
+          echo "runner.arch=${RUNNER_ARCH}"
+          uname -a || true
+      - name: Basic smoke
+        run: |
+          echo "hello from cuttlefish native runner"
+          date -u
+          echo "GITHUB_REPOSITORY=$GITHUB_REPOSITORY"
+          echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
